@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#11130f">
+  <title>Sirvidia — Build what matters</title>
+  <style>
+    :root {
+      --ink: #171914;
+      --paper: #f3f1e8;
+      --lime: #d8ff72;
+      --sage: #b8c8a1;
+      --orange: #ff7a45;
+      --line: rgba(23, 25, 20, 0.16);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, "Helvetica Neue", Arial, sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+
+    .nav {
+      width: min(1180px, calc(100% - 40px));
+      height: 88px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      font-size: 21px;
+    }
+    .brand-mark {
+      width: 31px;
+      height: 31px;
+      border: 2px solid var(--ink);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+    }
+    .brand-mark::before {
+      content: "";
+      width: 11px;
+      height: 11px;
+      background: var(--ink);
+      border-radius: 50%;
+    }
+    .nav-links { display: flex; align-items: center; gap: 34px; font-size: 14px; font-weight: 650; }
+    .nav-links a { position: relative; }
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 100%;
+      bottom: -5px;
+      height: 2px;
+      background: var(--ink);
+      transition: right .25s ease;
+    }
+    .nav-links a:hover::after { right: 0; }
+    .menu-button { display: none; border: 0; background: none; padding: 8px; cursor: pointer; }
+    .menu-button span { display: block; width: 24px; height: 2px; margin: 5px; background: var(--ink); }
+
+    .hero {
+      width: min(1180px, calc(100% - 40px));
+      margin: 0 auto;
+      min-height: 630px;
+      display: grid;
+      grid-template-columns: 1.22fr .78fr;
+      gap: 42px;
+      align-items: center;
+      padding: 70px 0 82px;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: 24px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before { content: ""; width: 32px; height: 2px; background: var(--ink); }
+    h1 {
+      margin: 0;
+      max-width: 760px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(68px, 8vw, 118px);
+      line-height: .82;
+      letter-spacing: -.075em;
+      font-weight: 700;
+    }
+    h1 em {
+      display: block;
+      margin-left: 95px;
+      color: var(--orange);
+      font-weight: 400;
+    }
+    .hero-copy {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 34px;
+      align-content: end;
+      padding-bottom: 16px;
+    }
+    .hero-copy p {
+      max-width: 390px;
+      margin: 0;
+      font-size: 18px;
+      line-height: 1.65;
+      color: #565950;
+    }
+    .actions { display: flex; align-items: center; gap: 18px; }
+    .button {
+      min-height: 54px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      border: 1px solid var(--ink);
+      border-radius: 999px;
+      padding: 0 22px 0 27px;
+      background: var(--ink);
+      color: white;
+      font-weight: 750;
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .button:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(23,25,20,.12); }
+    .button-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: var(--lime);
+      color: var(--ink);
+    }
+
+    .showcase {
+      background: var(--ink);
+      color: var(--paper);
+      padding: 88px 0;
+    }
+    .showcase-inner {
+      width: min(1180px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      margin-bottom: 38px;
+    }
+    .section-head h2 {
+      margin: 0;
+      max-width: 550px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(44px, 6vw, 72px);
+      line-height: .95;
+      letter-spacing: -.055em;
+    }
+    .section-index { color: var(--sage); font-size: 13px; letter-spacing: .12em; }
+    .project-grid {
+      display: grid;
+      grid-template-columns: 1.5fr .75fr;
+      gap: 18px;
+    }
+    .project-card {
+      min-height: 390px;
+      border-radius: 20px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      position: relative;
+    }
+    .project-card.primary { background: #dfe5d3; color: var(--ink); }
+    .project-card.secondary { background: var(--lime); color: var(--ink); }
+    .project-label { display: flex; justify-content: space-between; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .12em; }
+    .orb {
+      position: absolute;
+      width: 380px;
+      height: 380px;
+      right: -80px;
+      top: 58px;
+      border: 1px solid rgba(23,25,20,.3);
+      border-radius: 50%;
+    }
+    .orb::before, .orb::after {
+      content: "";
+      position: absolute;
+      border: 1px solid rgba(23,25,20,.3);
+      border-radius: 50%;
+    }
+    .orb::before { inset: 54px; }
+    .orb::after { inset: 108px; background: var(--orange); border: 0; }
+    .project-card h3 {
+      margin: 0;
+      max-width: 360px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 44px;
+      line-height: .95;
+      letter-spacing: -.04em;
+      position: relative;
+    }
+    .letter-stack {
+      position: absolute;
+      width: 220px;
+      height: 220px;
+      right: 30px;
+      top: 50%;
+      transform: translateY(-50%) rotate(-8deg);
+    }
+    .letter-stack span {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      border: 2px solid var(--ink);
+      border-radius: 24px;
+      background: var(--orange);
+      font-family: Georgia, serif;
+      font-size: 80px;
+      font-style: italic;
+    }
+    .letter-stack span:nth-child(2) { transform: translate(-18px, 14px); background: var(--paper); z-index: -1; }
+    .letter-stack span:nth-child(3) { transform: translate(-36px, 28px); background: var(--sage); z-index: -2; }
+
+    .footer {
+      width: min(1180px, calc(100% - 40px));
+      margin: 0 auto;
+      padding: 52px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .footer span { color: #777b70; font-size: 13px; }
+
+    @media (max-width: 850px) {
+      .nav { height: 72px; }
+      .nav-links {
+        display: none;
+        position: absolute;
+        z-index: 20;
+        top: 72px;
+        left: 20px;
+        right: 20px;
+        padding: 24px;
+        background: var(--ink);
+        color: var(--paper);
+        border-radius: 14px;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .nav-links.open { display: flex; }
+      .menu-button { display: block; }
+      .hero { grid-template-columns: 1fr; min-height: auto; padding: 54px 0 64px; }
+      h1 { font-size: clamp(64px, 18vw, 90px); }
+      h1 em { margin-left: 40px; }
+      .hero-copy { max-width: 520px; padding: 0; }
+      .project-grid { grid-template-columns: 1fr; }
+      .project-card { min-height: 360px; }
+    }
+    @media (max-width: 520px) {
+      .nav, .hero, .showcase-inner, .footer { width: min(100% - 32px, 1180px); }
+      .hero { gap: 36px; }
+      h1 { font-size: 58px; line-height: .88; }
+      h1 em { margin-left: 28px; }
+      .hero-copy p { font-size: 16px; }
+      .section-head { align-items: flex-start; }
+      .section-index { display: none; }
+      .project-card { min-height: 320px; padding: 22px; }
+      .project-card h3 { font-size: 36px; }
+      .orb { width: 300px; height: 300px; right: -130px; }
+      .letter-stack { width: 150px; height: 150px; right: 18px; }
+      .letter-stack span { font-size: 56px; }
+      .footer { align-items: flex-start; gap: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav" aria-label="Primary navigation">
+    <a class="brand" href="#" aria-label="Sirvidia home">
+      <span class="brand-mark" aria-hidden="true"></span>
+      Sirvidia
+    </a>
+    <div class="nav-links" id="navLinks">
+      <a href="#work">Work</a>
+      <a href="#approach">Approach</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <button class="menu-button" id="menuButton" type="button" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span>
+    </button>
+  </nav>
+
+  <main>
+    <section class="hero" id="approach">
+      <div>
+        <div class="eyebrow">Independent creative studio</div>
+        <h1>Ideas made <em>tangible.</em></h1>
+      </div>
+      <div class="hero-copy">
+        <p>We shape bold identities and digital experiences for people building a better tomorrow.</p>
+        <div class="actions">
+          <a class="button" href="#work">
+            Explore our work
+            <span class="button-icon" aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="showcase" id="work">
+      <div class="showcase-inner">
+        <header class="section-head">
+          <h2>Selected work</h2>
+          <span class="section-index">2024—2026</span>
+        </header>
+        <div class="project-grid">
+          <article class="project-card primary">
+            <div class="project-label"><span>Brand system</span><span>01</span></div>
+            <div class="orb" aria-hidden="true"></div>
+            <h3>Systems for human progress</h3>
+          </article>
+          <article class="project-card secondary">
+            <div class="project-label"><span>Digital experience</span><span>02</span></div>
+            <div class="letter-stack" aria-hidden="true"><span>S</span><span>S</span><span>S</span></div>
+            <h3>Make every detail matter</h3>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" id="contact">
+    <a class="brand" href="#">
+      <span class="brand-mark" aria-hidden="true"></span>
+      Sirvidia
+    </a>
+    <span>© 2026 · Built with purpose</span>
+  </footer>
+
+  <script>
+    const menuButton = document.getElementById("menuButton");
+    const navLinks = document.getElementById("navLinks");
+
+    menuButton.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      menuButton.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    navLinks.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuButton.setAttribute("aria-expanded", "false");
+      });
+    });
+  </script>
+</body>
+</html>
