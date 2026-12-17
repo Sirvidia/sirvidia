@@ -1,377 +1,250 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#11130f">
-  <title>Sirvidia — Build what matters</title>
-  <style>
-    :root {
-      --ink: #171914;
-      --paper: #f3f1e8;
-      --lime: #d8ff72;
-      --sage: #b8c8a1;
-      --orange: #ff7a45;
-      --line: rgba(23, 25, 20, 0.16);
-    }
-
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      font-family: Inter, "Helvetica Neue", Arial, sans-serif;
-      color: var(--ink);
-      background: var(--paper);
-      -webkit-font-smoothing: antialiased;
-    }
-    a { color: inherit; text-decoration: none; }
-    button { font: inherit; }
-
-    .nav {
-      width: min(1180px, calc(100% - 40px));
-      height: 88px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-bottom: 1px solid var(--line);
-    }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 800;
-      letter-spacing: -0.04em;
-      font-size: 21px;
-    }
-    .brand-mark {
-      width: 31px;
-      height: 31px;
-      border: 2px solid var(--ink);
-      border-radius: 50%;
-      display: grid;
-      place-items: center;
-    }
-    .brand-mark::before {
-      content: "";
-      width: 11px;
-      height: 11px;
-      background: var(--ink);
-      border-radius: 50%;
-    }
-    .nav-links { display: flex; align-items: center; gap: 34px; font-size: 14px; font-weight: 650; }
-    .nav-links a { position: relative; }
-    .nav-links a::after {
-      content: "";
-      position: absolute;
-      left: 0;
-      right: 100%;
-      bottom: -5px;
-      height: 2px;
-      background: var(--ink);
-      transition: right .25s ease;
-    }
-    .nav-links a:hover::after { right: 0; }
-    .menu-button { display: none; border: 0; background: none; padding: 8px; cursor: pointer; }
-    .menu-button span { display: block; width: 24px; height: 2px; margin: 5px; background: var(--ink); }
-
-    .hero {
-      width: min(1180px, calc(100% - 40px));
-      margin: 0 auto;
-      min-height: 630px;
-      display: grid;
-      grid-template-columns: 1.22fr .78fr;
-      gap: 42px;
-      align-items: center;
-      padding: 70px 0 82px;
-    }
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      margin-bottom: 24px;
-      font-size: 12px;
-      font-weight: 800;
-      letter-spacing: .14em;
-      text-transform: uppercase;
-    }
-    .eyebrow::before { content: ""; width: 32px; height: 2px; background: var(--ink); }
-    h1 {
-      margin: 0;
-      max-width: 760px;
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: clamp(68px, 8vw, 118px);
-      line-height: .82;
-      letter-spacing: -.075em;
-      font-weight: 700;
-    }
-    h1 em {
-      display: block;
-      margin-left: 95px;
-      color: var(--orange);
-      font-weight: 400;
-    }
-    .hero-copy {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 34px;
-      align-content: end;
-      padding-bottom: 16px;
-    }
-    .hero-copy p {
-      max-width: 390px;
-      margin: 0;
-      font-size: 18px;
-      line-height: 1.65;
-      color: #565950;
-    }
-    .actions { display: flex; align-items: center; gap: 18px; }
-    .button {
-      min-height: 54px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 20px;
-      border: 1px solid var(--ink);
-      border-radius: 999px;
-      padding: 0 22px 0 27px;
-      background: var(--ink);
-      color: white;
-      font-weight: 750;
-      transition: transform .2s ease, box-shadow .2s ease;
-    }
-    .button:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(23,25,20,.12); }
-    .button-icon {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      display: grid;
-      place-items: center;
-      background: var(--lime);
-      color: var(--ink);
-    }
-
-    .showcase {
-      background: var(--ink);
-      color: var(--paper);
-      padding: 88px 0;
-    }
-    .showcase-inner {
-      width: min(1180px, calc(100% - 40px));
-      margin: 0 auto;
-    }
-    .section-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: end;
-      margin-bottom: 38px;
-    }
-    .section-head h2 {
-      margin: 0;
-      max-width: 550px;
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: clamp(44px, 6vw, 72px);
-      line-height: .95;
-      letter-spacing: -.055em;
-    }
-    .section-index { color: var(--sage); font-size: 13px; letter-spacing: .12em; }
-    .project-grid {
-      display: grid;
-      grid-template-columns: 1.5fr .75fr;
-      gap: 18px;
-    }
-    .project-card {
-      min-height: 390px;
-      border-radius: 20px;
-      padding: 28px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      overflow: hidden;
-      position: relative;
-    }
-    .project-card.primary { background: #dfe5d3; color: var(--ink); }
-    .project-card.secondary { background: var(--lime); color: var(--ink); }
-    .project-label { display: flex; justify-content: space-between; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .12em; }
-    .orb {
-      position: absolute;
-      width: 380px;
-      height: 380px;
-      right: -80px;
-      top: 58px;
-      border: 1px solid rgba(23,25,20,.3);
-      border-radius: 50%;
-    }
-    .orb::before, .orb::after {
-      content: "";
-      position: absolute;
-      border: 1px solid rgba(23,25,20,.3);
-      border-radius: 50%;
-    }
-    .orb::before { inset: 54px; }
-    .orb::after { inset: 108px; background: var(--orange); border: 0; }
-    .project-card h3 {
-      margin: 0;
-      max-width: 360px;
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 44px;
-      line-height: .95;
-      letter-spacing: -.04em;
-      position: relative;
-    }
-    .letter-stack {
-      position: absolute;
-      width: 220px;
-      height: 220px;
-      right: 30px;
-      top: 50%;
-      transform: translateY(-50%) rotate(-8deg);
-    }
-    .letter-stack span {
-      position: absolute;
-      inset: 0;
-      display: grid;
-      place-items: center;
-      border: 2px solid var(--ink);
-      border-radius: 24px;
-      background: var(--orange);
-      font-family: Georgia, serif;
-      font-size: 80px;
-      font-style: italic;
-    }
-    .letter-stack span:nth-child(2) { transform: translate(-18px, 14px); background: var(--paper); z-index: -1; }
-    .letter-stack span:nth-child(3) { transform: translate(-36px, 28px); background: var(--sage); z-index: -2; }
-
-    .footer {
-      width: min(1180px, calc(100% - 40px));
-      margin: 0 auto;
-      padding: 52px 0;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .footer span { color: #777b70; font-size: 13px; }
-
-    @media (max-width: 850px) {
-      .nav { height: 72px; }
-      .nav-links {
-        display: none;
-        position: absolute;
-        z-index: 20;
-        top: 72px;
-        left: 20px;
-        right: 20px;
-        padding: 24px;
-        background: var(--ink);
-        color: var(--paper);
-        border-radius: 14px;
-        flex-direction: column;
-        align-items: flex-start;
-      }
-      .nav-links.open { display: flex; }
-      .menu-button { display: block; }
-      .hero { grid-template-columns: 1fr; min-height: auto; padding: 54px 0 64px; }
-      h1 { font-size: clamp(64px, 18vw, 90px); }
-      h1 em { margin-left: 40px; }
-      .hero-copy { max-width: 520px; padding: 0; }
-      .project-grid { grid-template-columns: 1fr; }
-      .project-card { min-height: 360px; }
-    }
-    @media (max-width: 520px) {
-      .nav, .hero, .showcase-inner, .footer { width: min(100% - 32px, 1180px); }
-      .hero { gap: 36px; }
-      h1 { font-size: 58px; line-height: .88; }
-      h1 em { margin-left: 28px; }
-      .hero-copy p { font-size: 16px; }
-      .section-head { align-items: flex-start; }
-      .section-index { display: none; }
-      .project-card { min-height: 320px; padding: 22px; }
-      .project-card h3 { font-size: 36px; }
-      .orb { width: 300px; height: 300px; right: -130px; }
-      .letter-stack { width: 150px; height: 150px; right: 18px; }
-      .letter-stack span { font-size: 56px; }
-      .footer { align-items: flex-start; gap: 20px; }
-    }
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080b19">
+  <meta name="description" content="Kamlesh Choudhary is an IT Analyst focused on Microsoft 365, identity administration, systems, networks, and end-user support.">
+  <title>Kamlesh Choudhary — IT Analyst</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <nav class="nav" aria-label="Primary navigation">
-    <a class="brand" href="#" aria-label="Sirvidia home">
-      <span class="brand-mark" aria-hidden="true"></span>
-      Sirvidia
-    </a>
-    <div class="nav-links" id="navLinks">
-      <a href="#work">Work</a>
-      <a href="#approach">Approach</a>
-      <a href="#contact">Contact</a>
-    </div>
-    <button class="menu-button" id="menuButton" type="button" aria-label="Toggle menu" aria-expanded="false">
-      <span></span><span></span>
-    </button>
-  </nav>
+  <header class="topbar">
+    <nav class="nav wrap" aria-label="Main navigation">
+      <a class="brand" href="#home" aria-label="Kamlesh Choudhary home">
+        <span class="brand-mark" aria-hidden="true">KC</span>
+        <span>KAMLESH CHOUDHARY</span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navLinks">☰</button>
+      <div class="nav-links" id="navLinks">
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#education">Education</a>
+        <a class="nav-contact" href="#contact">Let’s connect <span aria-hidden="true">↗</span></a>
+      </div>
+    </nav>
+  </header>
 
   <main>
-    <section class="hero" id="approach">
+    <section class="hero wrap" id="home">
       <div>
-        <div class="eyebrow">Independent creative studio</div>
-        <h1>Ideas made <em>tangible.</em></h1>
+        <div class="kicker"><span class="status-dot" aria-hidden="true"></span> IT ANALYST · MUMBAI, INDIA</div>
+        <h1>Technology should just <span>work.</span></h1>
+        <p class="hero-subtitle">Microsoft 365 &amp; Identity Administration · Systems &amp; Network Support</p>
+        <p class="hero-copy">I help teams work securely and smoothly—administering Microsoft 365, supporting identity and infrastructure, and making day-to-day IT less complicated.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#experience">Explore my experience <span aria-hidden="true">↓</span></a>
+          <a class="button" href="mailto:kamlesh.choudhary9403@gmail.com">Get in touch <span aria-hidden="true">↗</span></a>
+        </div>
       </div>
-      <div class="hero-copy">
-        <p>We shape bold identities and digital experiences for people building a better tomorrow.</p>
-        <div class="actions">
-          <a class="button" href="#work">
-            Explore our work
-            <span class="button-icon" aria-hidden="true">↗</span>
-          </a>
+      <div class="hero-visual" aria-label="Astronaut-inspired profile illustration">
+        <div class="portrait">
+          <svg class="astronaut-art" viewBox="0 0 360 420" role="img" aria-labelledby="astronautTitle">
+            <title id="astronautTitle">Illustration of an astronaut in a spacesuit</title>
+            <defs>
+              <linearGradient id="suitGradient" x1="0" x2="1" y1="0" y2="1">
+                <stop offset="0" stop-color="#f0f3ff"/>
+                <stop offset="1" stop-color="#9caed4"/>
+              </linearGradient>
+              <linearGradient id="visorGradient" x1="0" x2="1" y1="0" y2="1">
+                <stop offset="0" stop-color="#6f7ee8"/>
+                <stop offset=".48" stop-color="#293b72"/>
+                <stop offset="1" stop-color="#11192f"/>
+              </linearGradient>
+            </defs>
+            <g fill="#eaf4ff">
+              <circle cx="56" cy="111" r="2"/><circle cx="293" cy="92" r="2"/>
+              <circle cx="77" cy="242" r="1.5"/><circle cx="283" cy="224" r="1.5"/>
+              <circle cx="250" cy="64" r="1"/><circle cx="103" cy="69" r="1"/>
+            </g>
+            <path d="M92 365c4-48 24-77 60-94h56c36 17 56 46 60 94l8 40H84z" fill="url(#suitGradient)" stroke="#d9e3ff" stroke-width="3"/>
+            <path d="M106 312c-20 8-31 25-35 50l-5 36h35l16-63zM254 312c20 8 31 25 35 50l5 36h-35l-16-63z" fill="#c7d3f0" stroke="#d9e3ff" stroke-width="3"/>
+            <path d="M144 267v27c0 18 16 32 36 32s36-14 36-32v-27" fill="#c7d3f0" stroke="#e5ebff" stroke-width="4"/>
+            <circle cx="180" cy="166" r="103" fill="url(#suitGradient)" stroke="#f0f3ff" stroke-width="5"/>
+            <path d="M104 162c0-43 34-77 76-77s76 34 76 77v17c0 38-34 69-76 69s-76-31-76-69z" fill="url(#visorGradient)" stroke="#7186c9" stroke-width="4"/>
+            <path d="M124 143c15-28 41-43 71-43" fill="none" stroke="#c6d6ff" stroke-linecap="round" stroke-width="7" opacity=".8"/>
+            <path d="M130 157c8-10 18-17 30-22" fill="none" stroke="#fff" stroke-linecap="round" stroke-width="3" opacity=".7"/>
+            <rect x="74" y="146" width="21" height="43" rx="8" fill="#aab9dd" stroke="#f0f3ff" stroke-width="3"/>
+            <rect x="265" y="146" width="21" height="43" rx="8" fill="#aab9dd" stroke="#f0f3ff" stroke-width="3"/>
+            <rect x="150" y="337" width="60" height="38" rx="8" fill="#1e2b4a" stroke="#a9b8e3" stroke-width="2"/>
+            <text x="180" y="363" fill="#80eaff" font-family="Arial, sans-serif" font-size="17" font-weight="700" text-anchor="middle">KC</text>
+            <path d="M133 399h94" stroke="#7689b6" stroke-linecap="round" stroke-width="4"/>
+          </svg>
+        </div>
+        <div class="visual-tag"><small>Current mission</small><strong>IT Analyst<br>Great Place To Work India</strong></div>
+        <div class="location-tag">✦ &nbsp; Mumbai, India</div>
+      </div>
+    </section>
+
+    <section class="quick-facts" aria-label="Areas of experience">
+      <div class="facts-grid wrap">
+        <div class="fact"><strong>Microsoft 365</strong><span>Administration &amp; collaboration</span></div>
+        <div class="fact"><strong>Identity &amp; AD</strong><span>Accounts, access &amp; support</span></div>
+        <div class="fact"><strong>Networks</strong><span>SonicWall &amp; UniFi systems</span></div>
+        <div class="fact"><strong>Endpoint security</strong><span>Seqrite deployment &amp; support</span></div>
+      </div>
+    </section>
+
+    <section class="section wrap" id="about">
+      <div class="section-top">
+        <div><div class="section-label">01 / About</div><h2>Keeping IT human.</h2></div>
+        <p class="section-intro">Reliable technology starts with listening, clear processes, and the right attention to detail.</p>
+      </div>
+      <div class="about-grid">
+        <div class="about-copy">
+          <p>I’m an IT Analyst at Great Place To Work India, focused on reliable day-to-day IT operations and secure, effective collaboration.</p>
+          <p>My work spans Microsoft 365 administration, SharePoint Online, Teams and Outlook, as well as SonicWall security support, UniFi networking, endpoint protection, and Active Directory.</p>
+          <p>I enjoy solving practical problems for people, keeping systems dependable, and continually growing my technical skills.</p>
+        </div>
+        <div class="skills-list" id="skills" aria-label="Core skills">
+          <div class="skill"><span class="skill-icon">M365</span><strong>Microsoft 365<br>SharePoint · Teams · Outlook</strong></div>
+          <div class="skill"><span class="skill-icon">ID</span><strong>Identity administration<br>Active Directory · user lifecycle</strong></div>
+          <div class="skill"><span class="skill-icon">NET</span><strong>Systems &amp; networking<br>Windows Server · UniFi</strong></div>
+          <div class="skill"><span class="skill-icon">SEC</span><strong>IT security<br>SonicWall · Seqrite antivirus</strong></div>
+          <div class="skill"><span class="skill-icon">IT</span><strong>End-user support<br>Helpdesk · onboarding</strong></div>
+          <div class="skill"><span class="skill-icon">OPS</span><strong>IT operations<br>Inventory · vendor coordination</strong></div>
         </div>
       </div>
     </section>
 
-    <section class="showcase" id="work">
-      <div class="showcase-inner">
-        <header class="section-head">
-          <h2>Selected work</h2>
-          <span class="section-index">2024—2026</span>
-        </header>
-        <div class="project-grid">
-          <article class="project-card primary">
-            <div class="project-label"><span>Brand system</span><span>01</span></div>
-            <div class="orb" aria-hidden="true"></div>
-            <h3>Systems for human progress</h3>
+    <section class="section experience-section" id="experience">
+      <div class="wrap">
+        <div class="section-top">
+          <div><div class="section-label">02 / Career</div><h2>Experience that<br>keeps things moving.</h2></div>
+          <p class="section-intro">Hands-on IT operations, identity administration, and user support across growing organizations.</p>
+        </div>
+        <div class="timeline">
+          <article class="job">
+            <span class="job-marker" aria-hidden="true"></span>
+            <div>
+              <h3>Great Place To Work India</h3>
+              <div class="job-role">IT Analyst</div>
+              <p>Administer Microsoft 365 accounts, licenses and collaboration tools; support SonicWall and UniFi network systems; deploy Seqrite endpoint protection; and manage user onboarding, IT inventory, CCTV, and Active Directory support.</p>
+              <div class="job-tags"><span>Microsoft 365</span><span>SonicWall</span><span>UniFi</span><span>Active Directory</span><span>Endpoint security</span></div>
+            </div>
+            <div class="job-date">MAR 2026 — PRESENT</div>
           </article>
-          <article class="project-card secondary">
-            <div class="project-label"><span>Digital experience</span><span>02</span></div>
-            <div class="letter-stack" aria-hidden="true"><span>S</span><span>S</span><span>S</span></div>
-            <h3>Make every detail matter</h3>
+          <article class="job">
+            <span class="job-marker" aria-hidden="true"></span>
+            <div>
+              <h3>Acugen Lifesciences</h3>
+              <div class="job-role">IT Executive</div>
+              <p>Administered Windows Server 2012 R2/2019, Active Directory and Microsoft 365. Provided Tier 1/2 support for 100+ users, managed IT inventory and procurement, and supported mobile device management and office networks.</p>
+              <div class="job-tags"><span>Windows Server</span><span>Microsoft 365</span><span>100+ users supported</span><span>MDM</span></div>
+            </div>
+            <div class="job-date">APR 2025 — MAR 2026</div>
           </article>
+          <article class="job">
+            <span class="job-marker" aria-hidden="true"></span>
+            <div>
+              <h3>Rajasthan Super Fillers Private Limited</h3>
+              <div class="job-role">Information Technology Intern</div>
+              <p>Supported accurate records and documentation, helped improve IT processes and tools, and applied practical problem-solving to support team productivity.</p>
+              <div class="job-tags"><span>IT operations</span><span>Documentation</span><span>Process improvement</span></div>
+            </div>
+            <div class="job-date">NOV 2024 — APR 2025</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section projects-section" id="projects">
+      <div class="wrap">
+        <div class="section-top">
+          <div><div class="section-label">03 / Projects</div><h2>Windows Server 2022.</h2></div>
+          <p class="section-intro">A practical installation walkthrough, with a companion guide to follow along.</p>
+        </div>
+        <div class="projects-grid">
+          <article class="project-card">
+            <div class="project-video">
+              <iframe
+                src="https://www.youtube-nocookie.com/embed/ta6UPk8c_eE"
+                title="Windows Server 2022 installation walkthrough"
+                loading="lazy"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen></iframe>
+            </div>
+            <div class="project-details">
+              <div class="project-type">VIDEO WALKTHROUGH</div>
+              <h3>Windows Server 2022 Installation</h3>
+              <p>Watch the project walkthrough on installing Windows Server 2022.</p>
+              <a class="project-link" href="https://youtu.be/ta6UPk8c_eE?si=3OsYpmFPxYM-HC5o" target="_blank" rel="noopener noreferrer">Watch on YouTube <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+          <article class="project-card">
+            <div class="guide-art" aria-hidden="true">
+              <div class="guide-sheet">
+                <span class="guide-kicker">INSTALLATION GUIDE / 2022</span>
+                <strong>WINDOWS<br>SERVER</strong>
+                <span class="guide-edition">STEP-BY-STEP NOTES</span>
+                <span class="guide-lines"><i></i><i></i><i></i></span>
+              </div>
+            </div>
+            <div class="project-details">
+              <div class="project-type">PROJECT DOCUMENTATION</div>
+              <h3>Installation Guide</h3>
+              <p>Open the Windows Server 2022 installation guide for the accompanying setup notes.</p>
+              <a class="project-link" href="https://onedrive.live.com/?id=%2Fpersonal%2F996fb67a795d2eb0%2FDocuments%2FDocuments%2Fwindow%20server%202022%20installation%20Guide%2Epdf&amp;listurl=%2Fpersonal%2F996fb67a795d2eb0%2FDocuments&amp;ithint=file%2Cpdf&amp;e=EQch2U&amp;migratedtospo=true&amp;parent=%2Fpersonal%2F996fb67a795d2eb0%2FDocuments%2FDocuments&amp;redeem=aHR0cHM6Ly8xZHJ2Lm1zL2IvYy85OTZmYjY3YTc5NWQyZWIwL0lRQ21HX1NnVXZKc1JvRUJTbzdrb3lYREFjUmVLaGZKSGFUSEtoUDlmRmdJVnd3P2U9RVFjaDJV&amp;ga=1" target="_blank" rel="noopener noreferrer">Open installation guide <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap" id="education">
+      <div class="section-top">
+        <div><div class="section-label">04 / Education</div><h2>Always learning.</h2></div>
+      </div>
+      <div class="education-layout">
+        <article class="education-card">
+          <div class="year">2022 — MAY 2025</div>
+          <h3>Bachelor of Computer Applications</h3>
+          <p class="school">Bopal Noble’s University · Udaipur, Rajasthan</p>
+          <p>Computer and Information Sciences and Support Services</p>
+        </article>
+        <article class="learning-card">
+          <div>
+            <div class="section-label">Beyond the day job</div>
+            <h3>Sharing what I learn.</h3>
+            <p>I write about Microsoft 365, device identity, and practical IT security as I continue learning.</p>
+          </div>
+          <a href="https://www.linkedin.com/in/kamlesh-choudhary-kc6367/" target="_blank" rel="noopener noreferrer">Find me on LinkedIn <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+    </section>
+
+    <section class="section wrap contact-section" id="contact">
+      <div class="contact-card">
+        <div>
+          <div class="section-label">05 / Contact</div>
+          <h2>Let’s make IT work better.</h2>
+          <p>Have an opportunity or want to talk technology? I’d be glad to connect.</p>
+        </div>
+        <div class="contact-links">
+          <a class="button primary" href="mailto:kamlesh.choudhary9403@gmail.com">Email me <span aria-hidden="true">↗</span></a>
+          <a class="button" href="tel:+916367548868">Call me <span aria-hidden="true">↗</span></a>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="footer" id="contact">
-    <a class="brand" href="#">
-      <span class="brand-mark" aria-hidden="true"></span>
-      Sirvidia
-    </a>
-    <span>© 2026 · Built with purpose</span>
+  <footer>
+    <div class="footer-inner wrap">
+      <a class="brand" href="#home"><span class="brand-mark" aria-hidden="true">KC</span><span>KAMLESH CHOUDHARY</span></a>
+      <div class="socials">
+        <a href="https://www.linkedin.com/in/kamlesh-choudhary-kc6367/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+        <a href="https://kamlesh-choudhary.linkdfolio.com/" target="_blank" rel="noopener noreferrer">Profile ↗</a>
+      </div>
+      <span>© <span id="year"></span> Kamlesh Choudhary · Mumbai, India</span>
+    </div>
   </footer>
 
-  <script>
-    const menuButton = document.getElementById("menuButton");
-    const navLinks = document.getElementById("navLinks");
-
-    menuButton.addEventListener("click", () => {
-      const isOpen = navLinks.classList.toggle("open");
-      menuButton.setAttribute("aria-expanded", String(isOpen));
-    });
-
-    navLinks.querySelectorAll("a").forEach((link) => {
-      link.addEventListener("click", () => {
-        navLinks.classList.remove("open");
-        menuButton.setAttribute("aria-expanded", "false");
-      });
-    });
-  </script>
+  <script src="script.js" defer></script>
 </body>
 </html>
