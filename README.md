@@ -1,22 +1,15 @@
-All Read Notes
+# Sirvidia
 
-<!--
-**Sirvidia/sirvidia** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+The portfolio website is in `Frontend/` and is served by the Flask application
+in `app.py`.
 
-git add .
-git commit -m "Updated project"
-git push
+## Deploy to Render
 
-my-cloud-app/
-│
-├── frontend/
-│   ├── index.html
-│   ├── style.css
-│   └── script.js
-│
-├── backend/
-│   ├── main.py
-│   └── requirements.txt
-│
-├── .gitignore
-└── README.md
+Render is configured by `render.yaml`. Create a Blueprint from this repository
+or configure a Python web service with:
+
+- Build command: `pip install -r requirements.txt`
+- Start command: `gunicorn app:app`
+
+The service serves the portfolio at `/` and its CSS and JavaScript from
+`Frontend/`.
